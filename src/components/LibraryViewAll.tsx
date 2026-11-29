@@ -231,7 +231,7 @@ export default function LibraryViewAll({
           });
           setTotalCount(page.totalNumberOfItems);
         });
-        offsetRef.current += page.items.length;
+        offsetRef.current += page.items.length || PAGE_SIZE;
         hasMoreRef.current = offsetRef.current < page.totalNumberOfItems;
       }
     } catch (err) {
@@ -266,7 +266,7 @@ export default function LibraryViewAll({
         }
       });
       setTotalCount(page.totalNumberOfItems);
-      offsetRef.current += page.items.length;
+      offsetRef.current += page.items.length || PAGE_SIZE;
       hasMoreRef.current = offsetRef.current < page.totalNumberOfItems;
     } catch (err) {
       console.error("Failed to load more:", err);
