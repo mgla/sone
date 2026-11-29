@@ -314,7 +314,7 @@ export default function FavoritesView({ onBack }: FavoritesViewProps) {
           });
           setTotalTracks(page.totalNumberOfItems);
         });
-        offsetRef.current += newItems.length;
+        offsetRef.current += newItems.length || FAVORITE_TRACKS_PAGE_SIZE;
         rawTracksRef.current = [...rawTracksRef.current, ...newItems];
         hasMoreRef.current = offsetRef.current < page.totalNumberOfItems;
       }
@@ -348,7 +348,7 @@ export default function FavoritesView({ onBack }: FavoritesViewProps) {
         return [...prev, ...page.items.filter((t) => !seen.has(t.id))];
       });
       setTotalTracks(page.totalNumberOfItems);
-      offsetRef.current += page.items.length;
+      offsetRef.current += page.items.length || FAVORITE_TRACKS_PAGE_SIZE;
       rawTracksRef.current = [...rawTracksRef.current, ...page.items];
       hasMoreRef.current = offsetRef.current < page.totalNumberOfItems;
     } catch (err) {
